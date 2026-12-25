@@ -1,0 +1,194 @@
+/* ==========================================================================
+   DaraGo Imperial — Application Layout (Desktop, Mobile, Sidebar, Footer)
+   ========================================================================== */
+
+.dg-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dg-surface);
+  padding-bottom: 76px; /* Clearance for mobile bottom nav */
+}
+
+@media (min-width: 992px) {
+  .dg-app-shell {
+    padding-bottom: 0;
+  }
+}
+
+/* Prototype Status Strip */
+.dg-status-strip {
+  background-color: var(--dg-deep-purple);
+  color: var(--dg-white);
+  padding: 6px 0;
+}
+
+.dg-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--dg-radius-pill);
+  background-color: var(--dg-gold);
+  flex-shrink: 0;
+}
+
+/* Sticky Top Header */
+.dg-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--dg-surface);
+  border-bottom: 1px solid var(--dg-outline);
+}
+
+.dg-logo-img {
+  height: 36px;
+  width: auto;
+  border-radius: 6px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 992px) {
+  .dg-logo-img {
+    height: 40px;
+  }
+}
+
+.dg-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--dg-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dg-on-surface-variant);
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard),
+              color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-nav-link:hover {
+  background-color: var(--dg-surface-low);
+  color: var(--dg-on-surface);
+}
+
+.dg-nav-link.active {
+  background-color: var(--dg-primary-container);
+  color: var(--dg-on-primary-container);
+}
+
+.dg-nav-link.active .material-symbols-outlined {
+  color: var(--dg-primary);
+}
+
+/* Sidebar Navigation */
+.dg-sidebar {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-lg);
+  padding: var(--dg-space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dg-space-xs);
+}
+
+.dg-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--dg-space-sm);
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--dg-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dg-on-surface-variant);
+}
+
+.dg-sidebar-link:hover {
+  background-color: var(--dg-surface-low);
+  color: var(--dg-deep-purple);
+}
+
+.dg-sidebar-link.active {
+  background-color: var(--dg-primary-container);
+  color: var(--dg-on-primary-container);
+}
+
+.dg-sidebar-link.active .material-symbols-outlined {
+  color: var(--dg-primary);
+}
+
+/* Global Footer */
+.dg-footer {
+  background-color: var(--dg-deep-purple);
+  color: var(--dg-white);
+  border-top: 1px solid var(--dg-dark-purple);
+  margin-top: auto;
+}
+
+.dg-footer-link {
+  color: var(--dg-light-lavender);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dg-footer-link:hover {
+  color: var(--dg-white);
+  text-decoration: underline;
+}
+
+.dg-footer-bottom {
+  border-top: 1px solid var(--dg-dark-purple);
+}
+
+.dg-role-access-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--dg-radius-sm);
+  color: var(--dg-soft-purple);
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard),
+              color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-role-access-btn:hover {
+  background-color: var(--dg-dark-purple);
+  color: var(--dg-white);
+}
+
+/* Fixed Mobile Bottom Navigation */
+.dg-mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1040;
+  height: 64px;
+  background-color: var(--dg-surface);
+  border-top: 1px solid var(--dg-outline);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.dg-mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--dg-radius-sm);
+  color: var(--dg-on-surface-variant);
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+}
+
+.dg-mobile-nav-item.active,
+.dg-mobile-nav-item:hover {
+  color: var(--dg-primary);
+}

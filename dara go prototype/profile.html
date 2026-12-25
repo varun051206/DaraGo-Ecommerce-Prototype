@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Customer Profile | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <div class="dg-app-shell">
+    <div id="dgShellHeader"></div>
+
+    <main class="flex-grow-1 container-xl px-3 px-lg-4 py-4 d-flex flex-column gap-4" style="max-width: 1120px;">
+      <!-- Profile Header -->
+      <section class="dg-card-soft p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:56px;height:56px;background:var(--dg-primary-container);color:var(--dg-primary);">
+            <span class="material-symbols-outlined" style="font-size:28px;" aria-hidden="true">person</span>
+          </div>
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="dg-headline-md mb-0" id="profileFullName">Demo User</h1>
+              <span class="dg-badge dg-badge-primary" id="profileRoleBadge">Demo User</span>
+            </div>
+            <p class="dg-body-sm text-secondary mb-0">Account hub &bull; localStorage demo persistence only</p>
+          </div>
+        </div>
+        <button type="button" id="customerLogoutBtn" class="dg-btn dg-btn-outline dg-btn-sm text-danger">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+      </section>
+
+      <!-- Account Navigation Cards -->
+      <section class="d-flex flex-column gap-3">
+        <h2 class="dg-headline-sm mb-0">Account Sections</h2>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="my-orders.html" class="dg-card-interactive p-4 d-flex flex-column justify-content-between gap-2 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">receipt_long</span>
+                <span class="dg-badge dg-badge-primary tabular-nums" id="countOrders">0 order(s)</span>
+              </div>
+              <div>
+                <h3 class="dg-title-md mb-1">My Orders</h3>
+                <p class="dg-body-sm text-secondary mb-0">Track shipments &amp; invoices</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="wishlist.html" class="dg-card-interactive p-4 d-flex flex-column justify-content-between gap-2 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">favorite</span>
+                <span class="dg-badge dg-badge-primary tabular-nums" id="countWishlist">0 item(s)</span>
+              </div>
+              <div>
+                <h3 class="dg-title-md mb-1">Wishlist</h3>
+                <p class="dg-body-sm text-secondary mb-0">Saved retail &amp; bulk items</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="saved-addresses.html" class="dg-card-interactive p-4 d-flex flex-column justify-content-between gap-2 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">location_on</span>
+                <span class="dg-badge dg-badge-primary tabular-nums" id="countAddresses">0 saved</span>
+              </div>
+              <div>
+                <h3 class="dg-title-md mb-1">Saved Addresses</h3>
+                <p class="dg-body-sm text-secondary mb-0">Home, store &amp; warehouse</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="payment-methods.html" class="dg-card-interactive p-4 d-flex flex-column justify-content-between gap-2 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">payments</span>
+                <span class="dg-badge dg-badge-accent">Razorpay</span>
+              </div>
+              <div>
+                <h3 class="dg-title-md mb-1">Payment Methods</h3>
+                <p class="dg-body-sm text-secondary mb-0">Payment options</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="notifications.html" class="dg-card-interactive p-4 d-flex flex-column justify-content-between gap-2 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">notifications</span>
+                <span class="dg-badge dg-badge-accent tabular-nums" id="countNotifications">0 unread</span>
+              </div>
+              <div>
+                <h3 class="dg-title-md mb-1">Notifications</h3>
+                <p class="dg-body-sm text-secondary mb-0">Order &amp; restock alerts</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal Information & Security -->
+      <section class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+            <h2 class="dg-headline-sm mb-0">Personal Information</h2>
+            <div class="d-flex flex-column gap-2">
+              <div>
+                <span class="dg-label-sm text-secondary d-block">Username</span>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <span class="font-mono-code fw-semibold" id="profileUsername">—</span>
+                  <button type="button" id="editUsernameBtn" class="dg-btn dg-btn-outline dg-btn-sm">Edit</button>
+                </div>
+              </div>
+              <div>
+                <span class="dg-label-sm text-secondary d-block">Full Name</span>
+                <span class="dg-body-md fw-semibold" id="profileFullNameInfo">—</span>
+              </div>
+              <div>
+                <span class="dg-label-sm text-secondary d-block">Email</span>
+                <span class="dg-body-md fw-semibold" id="profileEmail">—</span>
+              </div>
+              <div>
+                <span class="dg-label-sm text-secondary d-block">Phone Number</span>
+                <span class="dg-body-md fw-semibold" id="profilePhone">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="dg-card p-4 d-flex flex-column justify-content-between gap-3 h-100">
+            <div>
+              <h2 class="dg-headline-sm mb-2">Security</h2>
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="dg-label-sm text-secondary">Password</span>
+                <span class="font-mono-code">••••••••</span>
+              </div>
+              <p class="dg-body-sm text-secondary mb-0" id="profilePwUpdated">Last updated: Not updated in this session</p>
+            </div>
+            <div>
+              <button type="button" id="changePasswordBtn" class="dg-btn dg-btn-outline dg-btn-sm">Change Password</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="dgShellFooter"></div>
+    <div id="dgShellBottomNav"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/customer-account.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoLayout.mountShell({ mode: 'responsive', activeNav: 'profile', basePath: '.' });
+      DaraGoAccount.initProfile();
+      var nameA = document.getElementById('profileFullName');
+      var nameB = document.getElementById('profileFullNameInfo');
+      if (nameA && nameB) nameB.textContent = nameA.textContent;
+    })();
+  </script>
+</body>
+</html>

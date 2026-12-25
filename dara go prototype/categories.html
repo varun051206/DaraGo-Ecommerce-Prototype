@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Category Selection | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div class="dg-app-shell">
+    <div id="dgShellHeader"></div>
+
+    <main class="flex-grow-1 container-xl px-3 px-lg-4 py-4 py-lg-5 d-flex flex-column justify-content-center gap-4">
+
+      <!-- Initial View: Strictly TWO choices only (Retail & Wholesale) -->
+      <section id="modeChooserView" class="mx-auto w-100" style="max-width: 960px;">
+        <div class="text-center d-flex flex-column align-items-center gap-2 mb-4">
+          <h1 class="dg-display-lg text-balance mb-0">Select Shopping Mode</h1>
+          <p class="dg-body-lg mb-0" style="max-width: 58ch;">
+            Choose Retail or Wholesale to view categories, filters, and product listings. Retail and Wholesale catalogs remain strictly separate.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <button type="button" class="dg-mode-card w-100 h-100" data-select-mode="Retail">
+              <div class="d-flex flex-column gap-3">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:56px;height:56px;background:var(--dg-primary-container);color:var(--dg-primary);">
+                  <span class="material-symbols-outlined" style="font-size:28px;" aria-hidden="true">shopping_bag</span>
+                </div>
+                <h2 class="dg-headline-md mb-0">Retail</h2>
+                <p class="dg-body-md text-secondary mb-0">
+                  Individual and everyday purchases. Browse Retail categories, price filters, and single-unit listings.
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-2 pt-3 border-top w-100" style="color:var(--dg-primary);">
+                <span class="dg-label-lg">Explore Retail</span>
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">arrow_forward</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <button type="button" class="dg-mode-card w-100 h-100" data-select-mode="Wholesale">
+              <div class="d-flex flex-column gap-3">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:56px;height:56px;background:var(--dg-accent-container);color:var(--dg-on-accent-container);">
+                  <span class="material-symbols-outlined" style="font-size:28px;" aria-hidden="true">warehouse</span>
+                </div>
+                <h2 class="dg-headline-md mb-0">Wholesale</h2>
+                <p class="dg-body-md text-secondary mb-0">
+                  Bulk orders and business quantities. Browse Wholesale categories, bulk pricing filters, and pack listings.
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-2 pt-3 border-top w-100" style="color:var(--dg-primary);">
+                <span class="dg-label-lg">Explore Wholesale</span>
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">arrow_forward</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Post-Selection View: Hidden until Retail or Wholesale is chosen -->
+      <section id="modeCatalogView" class="d-none d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="dg-btn dg-btn-outline dg-btn-sm" id="backToModeBtn">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">arrow_back</span>
+              <span>Back</span>
+            </button>
+            <h1 class="dg-headline-md mb-0" id="selectedModeTitle">Products</h1>
+            <span class="dg-badge dg-badge-primary" id="selectedModeBadge">Mode</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="dg-body-sm text-secondary tabular-nums" id="catalogResultCount">0 items</span>
+            <a href="retail-products.html" id="openFullCatalogLink" class="dg-label-md text-decoration-none" style="color:var(--dg-primary);">Open full catalog</a>
+          </div>
+        </div>
+
+        <form class="dg-searchbar w-100" role="search" id="catalogSearchForm">
+          <span class="material-symbols-outlined ps-3 text-secondary" style="font-size:20px;" aria-hidden="true">search</span>
+          <input id="catalogSearchInput" type="search" aria-label="Search selected catalog" placeholder="Search within selected product type...">
+          <button type="submit">
+            <span class="dg-label-md">Search</span>
+          </button>
+        </form>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="dg-label-md text-secondary me-1">Category:</span>
+          <button type="button" class="dg-filter-pill active" data-cat-pill="All">All</button>
+          <button type="button" class="dg-filter-pill" data-cat-pill="Category A">Category A</button>
+          <button type="button" class="dg-filter-pill" data-cat-pill="Category B">Category B</button>
+          <button type="button" class="dg-filter-pill" data-cat-pill="Category C">Category C</button>
+          <button type="button" class="dg-filter-pill" data-cat-pill="Category D">Category D</button>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <aside class="col-12 col-lg-3">
+            <div class="dg-card-soft p-3 d-flex flex-column gap-3">
+              <h2 class="dg-title-md mb-0">Filters</h2>
+              <div>
+                <label for="catalogPriceSelect" class="dg-label-md d-block mb-1">Price Range</label>
+                <select id="catalogPriceSelect" class="form-select dg-input"></select>
+              </div>
+            </div>
+          </aside>
+          <div class="col-12 col-lg-9">
+            <div class="row g-3" id="catalogGrid"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="dgShellFooter"></div>
+    <div id="dgShellBottomNav"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/storefront.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoLayout.mountShell({ mode: 'responsive', activeNav: 'categories', basePath: '.' });
+      DaraGoStorefront.initCategorySelection();
+    })();
+  </script>
+</body>
+</html>

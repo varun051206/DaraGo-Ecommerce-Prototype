@@ -1,0 +1,89 @@
+/* ==========================================================================
+   DaraGo Imperial Design System — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --dg-white: #FFFFFF;
+  --dg-light-lavender: #F3E8FF;
+  --dg-soft-purple: #D8B4FE;
+  --dg-primary: #7E22CE;
+  --dg-dark-purple: #4A044E;
+  --dg-deep-purple: #2E1065;
+  --dg-gold: #F5C542;
+  --dg-green: #16A34A;
+  --dg-outline: #ECDEF3;
+  --dg-outline-strong: #7E7385;
+
+  /* Semantic Surfaces & On-Colors */
+  --dg-surface: #FFFFFF;
+  --dg-surface-low: #FFFBFF;
+  --dg-surface-container: #FAECFF;
+  --dg-surface-high: #F3E8FF;
+  --dg-on-surface: #201827;
+  --dg-on-surface-variant: #4C4354;
+
+  --dg-primary-container: #F3E8FF;
+  --dg-on-primary-container: #2E1065;
+  --dg-accent-container: #FFEFD1;
+  --dg-on-accent-container: #251A00;
+
+  --dg-success: #16A34A;
+  --dg-success-container: #C5FFC8;
+  --dg-on-success-container: #002109;
+
+  --dg-warning: #F5C542;
+  --dg-warning-container: #FFEFD1;
+  --dg-on-warning-container: #251A00;
+
+  --dg-error: #BA1A1A;
+  --dg-error-container: #FFEDEA;
+  --dg-on-error-container: #410002;
+
+  /* Typography */
+  --dg-font-display: 'Wix Madefor Display', system-ui, -apple-system, sans-serif;
+  --dg-font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --dg-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing (4px/8px Grid) */
+  --dg-space-xs: 4px;
+  --dg-space-sm: 8px;
+  --dg-space-md: 16px;
+  --dg-space-lg: 24px;
+  --dg-space-xl: 32px;
+  --dg-space-section: 48px;
+
+  /* Radii */
+  --dg-radius-sm: 6px;
+  --dg-radius-md: 10px;
+  --dg-radius-lg: 12px;
+  --dg-radius-xl: 16px;
+  --dg-radius-2xl: 20px;
+  --dg-radius-pill: 9999px;
+
+  /* Elevation */
+  --dg-shadow-sm: 0 1px 2px rgba(46, 16, 101, 0.04);
+  --dg-shadow-md: 0 6px 18px -6px rgba(46, 16, 101, 0.10);
+  --dg-shadow-lg: 0 12px 32px -8px rgba(46, 16, 101, 0.14);
+
+  /* Motion */
+  --dg-duration-fast: 120ms;
+  --dg-duration-enter: 220ms;
+  --dg-duration-exit: 150ms;
+  --dg-ease-standard: ease-out;
+  --dg-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Bootstrap 5 Variable Overrides */
+  --bs-primary: #7E22CE;
+  --bs-primary-rgb: 126, 34, 206;
+  --bs-secondary: #4A044E;
+  --bs-secondary-rgb: 74, 4, 78;
+  --bs-success: #16A34A;
+  --bs-warning: #F5C542;
+  --bs-danger: #BA1A1A;
+  --bs-body-font-family: var(--dg-font-body);
+  --bs-body-color: var(--dg-on-surface);
+  --bs-body-bg: var(--dg-surface);
+  --bs-border-color: var(--dg-outline);
+  --bs-border-radius: var(--dg-radius-md);
+}

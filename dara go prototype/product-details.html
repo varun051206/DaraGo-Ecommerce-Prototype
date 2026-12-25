@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Product Details | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div class="dg-app-shell">
+    <div id="dgShellHeader"></div>
+
+    <main class="flex-grow-1 container-xl px-3 px-lg-4 py-4 d-flex flex-column gap-4" style="max-width: 1120px;">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb mb-0 dg-body-sm">
+          <li class="breadcrumb-item"><a href="index.html" class="text-secondary">Home</a></li>
+          <li class="breadcrumb-item"><a href="retail-products.html" id="pdpBreadcrumbType" class="text-secondary">Retail</a></li>
+          <li class="breadcrumb-item active fw-semibold" aria-current="page" id="pdpBreadcrumbTitle" style="color:var(--dg-deep-purple);">Product</li>
+        </ol>
+      </nav>
+
+      <!-- Product Details Layout -->
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-12 col-lg-6">
+          <div class="dg-img-placeholder rounded-4 border" style="aspect-ratio: 1 / 1;">
+            <span class="material-symbols-outlined" style="font-size:48px;color:var(--dg-primary);" aria-hidden="true">image_not_supported</span>
+            <span class="dg-title-md">Image not available</span>
+            <span class="dg-body-sm text-secondary">Product media placeholder</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="dg-badge dg-badge-primary" id="pdpTypeBadge">Retail</span>
+            <span class="font-mono-code text-secondary" id="pdpSku">SKU-001</span>
+          </div>
+
+          <h1 class="dg-display-lg text-balance mb-0" id="pdpTitle">Lorem ipsum product</h1>
+
+          <div class="dg-headline-md tabular-nums" id="pdpPrice">₹0.00</div>
+
+          <p class="dg-body-lg mb-0" id="pdpDescription" style="max-width: 58ch;">
+            Demo product description.
+          </p>
+
+          <p class="dg-body-sm text-secondary mb-0" id="pdpMoqNote"></p>
+
+          <!-- Quantity Selector -->
+          <div class="d-flex flex-column gap-1 pt-2">
+            <span class="dg-label-md">Quantity</span>
+            <div class="dg-qty-stepper align-self-start">
+              <button type="button" id="pdpQtyDec" aria-label="Decrease quantity">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">remove</span>
+              </button>
+              <span id="pdpQtyValue">1</span>
+              <button type="button" id="pdpQtyInc" aria-label="Increase quantity">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Commerce Actions -->
+          <div class="row g-3 pt-2">
+            <div class="col-12 col-sm-6">
+              <button type="button" class="dg-btn dg-btn-outline w-100" id="pdpAddToCart">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">add_shopping_cart</span>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+            <div class="col-12 col-sm-6">
+              <button type="button" class="dg-btn dg-btn-primary w-100" id="pdpBuyNow">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">bolt</span>
+                <span>Buy Now</span>
+              </button>
+            </div>
+            <div class="col-12">
+              <button type="button" class="dg-btn dg-btn-secondary w-100" id="pdpAddToWishlist">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">favorite</span>
+                <span>Save to Wishlist</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section id="pdpRelatedSection" aria-labelledby="pdpRelatedHeading" class="pt-4 border-top d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+          <div>
+            <span class="dg-label-sm text-uppercase d-block mb-1" style="color:var(--dg-primary);">You May Also Like</span>
+            <h2 class="dg-headline-md mb-0" id="pdpRelatedHeading">Related Products</h2>
+          </div>
+          <a href="retail-products.html" id="pdpRelatedCatalogLink" class="dg-body-sm fw-semibold text-decoration-none" style="color:var(--dg-primary);">View All</a>
+        </div>
+        <div id="pdpRelatedGrid" class="dg-related-grid"></div>
+      </section>
+
+    </main>
+
+    <div id="dgShellFooter"></div>
+    <div id="dgShellBottomNav"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/storefront.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoLayout.mountShell({ mode: 'responsive', activeNav: 'categories', basePath: '.' });
+      DaraGoStorefront.initProductDetails();
+    })();
+  </script>
+</body>
+</html>

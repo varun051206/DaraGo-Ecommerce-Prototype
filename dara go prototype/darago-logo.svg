@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="220" viewBox="0 0 532 220" role="img" aria-labelledby="title desc">
+  <title id="title">DaraGo</title>
+  <desc id="desc">DaraGo shopping logo with a yellow and purple shopping bag and the tagline Shop Smart. Grow Bigger.</desc>
+  <defs>
+    <linearGradient id="bagFront" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffe17a"/>
+      <stop offset="0.58" stop-color="#ffca42"/>
+      <stop offset="1" stop-color="#f6ad20"/>
+    </linearGradient>
+    <linearGradient id="bagSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a52be0"/>
+      <stop offset="1" stop-color="#6410a8"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#ded9ef"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Deep purple brand background -->
+  <rect width="532" height="220" rx="0" fill="#21104f"/>
+
+  <!-- Shopping bag shadow -->
+  <path d="M42 66 Q44 58 54 58 L132 58 Q143 59 146 72 L166 188 Q169 204 153 207 L44 207 Q27 204 32 187 Z"
+        fill="#09051c" opacity=".35" filter="url(#softShadow)"/>
+
+  <!-- Purple folded side of bag -->
+  <path d="M119 62 L145 68 Q151 70 153 81 L170 185 Q173 203 156 207 L124 211 L113 80 Z"
+        fill="url(#bagSide)"/>
+  <path d="M119 67 L139 73 L153 195 L126 207 Z" fill="#8a22ca" opacity=".55"/>
+
+  <!-- Main yellow bag -->
+  <path d="M45 63 Q48 58 57 58 L127 58 Q137 59 140 70 L151 176 Q153 190 140 195 L48 211 Q30 213 31 195 L40 75 Q40 66 45 63 Z"
+        fill="url(#bagFront)"/>
+  <path d="M43 75 Q44 65 53 64 L129 64 Q136 65 138 75 L147 169 Q149 184 136 188 L45 203 Q35 205 36 193 Z"
+        fill="#ffcf4c" opacity=".45"/>
+
+  <!-- Handle -->
+  <path d="M68 78 L68 62 C68 36 82 19 101 19 C120 19 135 36 135 62 L135 78"
+        fill="none" stroke="#d8cfe9" stroke-width="10" stroke-linecap="round"/>
+  <path d="M69 76 L69 62 C69 39 82 24 101 24 C119 24 131 39 131 62 L131 76"
+        fill="none" stroke="url(#handle)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Small shopping emblem on the bag -->
+  <path d="M67 111 Q78 102 92 109 L111 103 Q126 102 133 114 L126 150 Q113 158 98 151 L78 157 Q65 150 67 111 Z"
+        fill="#7a35b7" opacity=".92"/>
+  <path d="M74 116 Q87 108 98 117 Q111 108 126 115 L121 145 Q108 151 98 143 Q85 151 75 145 Z"
+        fill="#f4c64f"/>
+  <path d="M82 119 L91 124 L96 139 L87 142 Z M114 117 L105 124 L101 140 L111 141 Z"
+        fill="#58308e" opacity=".85"/>
+  <path d="M96 119 Q101 115 106 119 L110 129 L104 139 L98 137 L93 129 Z"
+        fill="#7b3ca8"/>
+  <circle cx="100" cy="126" r="3" fill="#ffe58a"/>
+
+  <!-- Wordmark -->
+  <text x="207" y="103" font-family="Arial, Helvetica, sans-serif" font-size="63" font-weight="700" letter-spacing="-2">
+    <tspan fill="#fffdfd">Dara</tspan><tspan fill="#ffc52f">Go</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="208" y="164" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="-.55" fill="#f5f0ff">
+    Shop Smart. Grow Bigger.
+  </text>
+</svg>

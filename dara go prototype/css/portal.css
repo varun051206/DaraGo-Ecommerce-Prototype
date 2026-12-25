@@ -1,0 +1,118 @@
+/* ==========================================================================
+   DaraGo Imperial — Seller & Admin Portal Styles (Batch 5+)
+   ========================================================================== */
+
+.dg-portal-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dg-surface);
+}
+
+.dg-portal-body {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.dg-portal-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--dg-outline);
+  background-color: var(--dg-surface-low);
+  padding: var(--dg-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dg-space-xs);
+}
+
+.dg-portal-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--dg-space-lg) var(--dg-space-md);
+}
+
+@media (min-width: 992px) {
+  .dg-portal-main {
+    padding: var(--dg-space-lg) var(--dg-space-xl);
+  }
+}
+
+.dg-chart-placeholder {
+  min-height: 176px;
+  border-radius: var(--dg-radius-lg);
+  border: 1px dashed var(--dg-outline);
+  background-color: var(--dg-surface-low);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--dg-space-md);
+  text-align: center;
+}
+
+.dg-bar-track {
+  height: 10px;
+  border-radius: var(--dg-radius-pill);
+  background-color: var(--dg-primary-container);
+  overflow: hidden;
+}
+
+.dg-bar-fill-primary {
+  height: 100%;
+  background-color: var(--dg-primary);
+  border-radius: var(--dg-radius-pill);
+}
+
+.dg-bar-fill-accent {
+  height: 100%;
+  background-color: var(--dg-gold);
+  border-radius: var(--dg-radius-pill);
+}
+
+.dg-range-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--dg-radius-md);
+  border: 1px solid var(--dg-outline);
+  background-color: var(--dg-surface-low);
+}
+
+.dg-range-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--dg-radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--dg-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dg-range-btn.active {
+  background-color: var(--dg-primary);
+  color: var(--dg-white);
+}
+
+.dg-type-radio-card {
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-lg);
+  padding: var(--dg-space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--dg-space-sm);
+  cursor: pointer;
+  transition: border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              background-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-type-radio-card:has(input:checked) {
+  border-color: var(--dg-primary);
+  background-color: var(--dg-surface-low);
+}

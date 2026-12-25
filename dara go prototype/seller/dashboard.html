@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Seller Dashboard Overview | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+  <div class="dg-portal-shell">
+    <div id="dgSellerHeader"></div>
+
+    <div class="dg-portal-body">
+      <aside class="dg-portal-sidebar d-none d-lg-flex" id="dgSellerSidebar" aria-label="Seller sidebar"></aside>
+
+      <main class="dg-portal-main d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h1 class="dg-headline-md mb-1">Seller Dashboard Overview</h1>
+            <p class="dg-body-md text-secondary mb-0">Metrics derived strictly from your own Demo Seller records. Database not connected.</p>
+          </div>
+          <div class="dg-range-group" role="group" aria-label="Date range filter">
+            <button type="button" class="dg-range-btn" data-range-days="7">Last 7 Days</button>
+            <button type="button" class="dg-range-btn active" data-range-days="30">Last 30 Days</button>
+            <button type="button" class="dg-range-btn" data-range-days="90">Last 90 Days</button>
+          </div>
+        </div>
+
+        <!-- Overall Summary Cards -->
+        <section class="row g-3" aria-label="Overall summary">
+          <div class="col-12 col-sm-4">
+            <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Total Sales</span>
+              <span class="dg-display-lg tabular-nums" id="dashTotalSales">0</span>
+              <span class="dg-body-sm text-secondary">Units sold (scoped)</span>
+            </article>
+          </div>
+          <div class="col-12 col-sm-4">
+            <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Total Revenue</span>
+              <span class="dg-display-lg tabular-nums" id="dashTotalRevenue">₹0.00</span>
+              <span class="dg-body-sm text-secondary">Database not connected</span>
+            </article>
+          </div>
+          <div class="col-12 col-sm-4">
+            <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Total Orders</span>
+              <span class="dg-display-lg tabular-nums" id="dashTotalOrders">0</span>
+              <span class="dg-body-sm text-secondary">Scoped seller orders</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Retail vs Wholesale Separation -->
+        <section class="row g-3" aria-label="Retail and Wholesale separation">
+          <div class="col-12 col-md-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="dg-badge dg-badge-primary">Retail</span>
+                <a href="retail-analytics.html" class="dg-label-md text-decoration-none" style="color:var(--dg-primary);">View Retail Analytics</a>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="dg-card-soft p-3">
+                    <span class="dg-body-sm text-secondary d-block">Retail Orders</span>
+                    <span class="dg-headline-md tabular-nums" id="dashRetailOrders">0</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="dg-card-soft p-3">
+                    <span class="dg-body-sm text-secondary d-block">Retail Revenue</span>
+                    <span class="dg-headline-md tabular-nums" id="dashRetailRevenue">₹0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="dg-badge dg-badge-accent">Wholesale</span>
+                <a href="wholesale-analytics.html" class="dg-label-md text-decoration-none" style="color:var(--dg-primary);">View Wholesale Analytics</a>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="dg-card-soft p-3">
+                    <span class="dg-body-sm text-secondary d-block">Wholesale Orders</span>
+                    <span class="dg-headline-md tabular-nums" id="dashWholesaleOrders">0</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="dg-card-soft p-3">
+                    <span class="dg-body-sm text-secondary d-block">Wholesale Revenue</span>
+                    <span class="dg-headline-md tabular-nums" id="dashWholesaleRevenue">₹0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts & Best-Selling Products -->
+        <section class="row g-3" aria-label="Analytics visualizations">
+          <div class="col-12 col-lg-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <h2 class="dg-title-md mb-0">Retail vs Wholesale Revenue (Donut Chart)</h2>
+              <div id="chartDonutBox"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <h2 class="dg-title-md mb-0">Retail vs Wholesale Comparison (Bar Chart)</h2>
+              <div id="chartBarBox"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <h2 class="dg-title-md mb-0">Revenue Trend (Line Chart)</h2>
+              <div id="chartLineBox"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+              <h2 class="dg-title-md mb-0">Best-Selling Products</h2>
+              <div id="dashBestSellingList" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="dgSellerFooter"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/seller.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoSeller.initSellerDashboard();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Payment Selection | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <div class="dg-app-shell">
+    <div id="dgShellHeader"></div>
+
+    <main class="flex-grow-1 container-xl px-3 px-lg-4 py-4 d-flex flex-column gap-4" style="max-width: 960px;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <h1 class="dg-headline-md mb-1">Payment Selection</h1>
+          <p class="dg-body-md text-secondary mb-0">Demo Payment &ndash; No real money will be charged. Database not connected.</p>
+        </div>
+        <a href="checkout-address.html" class="dg-btn dg-btn-outline dg-btn-sm">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">arrow_back</span>
+          <span>Edit Address</span>
+        </a>
+      </div>
+
+      <div class="dg-alert dg-alert-warning" role="status">
+        <div class="d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">info</span>
+          <span class="dg-label-md">Simulated payment only. No real Razorpay SDK/API is connected and no money will be charged.</span>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <section class="col-12 col-lg-7 dg-card p-4 d-flex flex-column gap-3" aria-label="Razorpay payment option">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="material-symbols-outlined" style="font-size:24px;color:var(--dg-primary);" aria-hidden="true">payments</span>
+              <div>
+                <h2 class="dg-title-md mb-0">Pay via Razorpay</h2>
+                <span class="dg-body-sm text-secondary">Simulated Razorpay checkout</span>
+              </div>
+            </div>
+            <span class="dg-badge dg-badge-primary">Only Option</span>
+          </div>
+
+          <p class="dg-body-md text-secondary mb-0">
+            <strong>Pay via Razorpay</strong> is the only supported payment option in this prototype. Use <strong>Pay Now</strong> to simulate a successful payment or test a simulated payment failure.
+          </p>
+
+          <div class="row g-2 pt-2">
+            <div class="col-12 col-sm-6">
+              <button type="button" id="payNowRazorpayBtn" class="dg-btn dg-btn-primary w-100">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">check_circle</span>
+                <span>Pay Now (Simulate Success)</span>
+              </button>
+            </div>
+            <div class="col-12 col-sm-6">
+              <button type="button" id="simulateFailureBtn" class="dg-btn dg-btn-outline text-danger w-100">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">cancel</span>
+                <span>Simulate Failure</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="col-12 col-lg-5 dg-card-soft p-4 d-flex flex-column gap-3" aria-label="Payable summary">
+          <h2 class="dg-headline-sm mb-0">Payable Summary</h2>
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-2">
+            <span class="dg-body-md text-secondary">Order Total</span>
+            <span id="paymentOrderTotal" class="dg-headline-sm tabular-nums">₹0.00</span>
+          </div>
+          <div class="dg-body-sm text-secondary" id="paymentAddressPreview"></div>
+          <span class="dg-body-sm text-secondary">Gateway: Pay via Razorpay (Simulated).</span>
+        </aside>
+      </div>
+    </main>
+
+    <div id="dgShellFooter"></div>
+    <div id="dgShellBottomNav"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoLayout.mountShell({ mode: 'responsive', activeNav: 'cart', basePath: '.' });
+      DaraGoCheckout.initPaymentSelection();
+    })();
+  </script>
+</body>
+</html>

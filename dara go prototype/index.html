@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Home | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div class="dg-app-shell">
+    <!-- 1. Navigation -->
+    <div id="dgShellHeader"></div>
+
+    <main class="flex-grow-1 container-xl px-3 px-lg-4 py-4 py-lg-5 d-flex flex-column gap-5">
+
+      <!-- 2. Hero Carousel (Admin-published active promotions only, max 10, 10s auto-slide) -->
+      <section aria-label="Promotional Hero Carousel" class="dg-hero-carousel" id="homeHeroCarousel"></section>
+
+      <!-- 3. Search Bar -->
+      <section aria-label="Product Search" class="w-100">
+        <form class="dg-searchbar mx-auto" style="max-width: 760px;" role="search" id="homeSearchForm">
+          <span class="material-symbols-outlined ps-3 text-secondary" style="font-size:20px;" aria-hidden="true">search</span>
+          <input id="homeSearchInput" type="search" aria-label="Search products by product name" placeholder="Search products by product name...">
+          <button type="button" id="homeSearchClear" aria-label="Clear search" class="bg-transparent text-secondary px-2" style="min-height:48px;">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">close</span>
+          </button>
+          <button type="submit" style="min-height:48px; padding: 0 22px;">
+            <span class="dg-label-lg">Search</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 4. Search by Category -->
+      <section class="d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <h2 class="dg-headline-md mb-0">Search by Category</h2>
+          <a href="categories.html" class="dg-label-lg text-decoration-none" style="color:var(--dg-primary);">Choose Retail / Wholesale</a>
+        </div>
+        <div class="row g-3">
+          <div class="col-6 col-sm-3">
+            <a href="categories.html" class="dg-card-interactive p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 h-100">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:var(--dg-primary-container);color:var(--dg-primary);">
+                <span class="material-symbols-outlined" aria-hidden="true">category</span>
+              </div>
+              <h3 class="dg-title-md mb-0">Category A</h3>
+              <span class="dg-body-sm text-secondary">Demo category</span>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="categories.html" class="dg-card-interactive p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 h-100">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:var(--dg-primary-container);color:var(--dg-primary);">
+                <span class="material-symbols-outlined" aria-hidden="true">devices</span>
+              </div>
+              <h3 class="dg-title-md mb-0">Category B</h3>
+              <span class="dg-body-sm text-secondary">Demo category</span>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="categories.html" class="dg-card-interactive p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 h-100">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:var(--dg-primary-container);color:var(--dg-primary);">
+                <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+              </div>
+              <h3 class="dg-title-md mb-0">Category C</h3>
+              <span class="dg-body-sm text-secondary">Demo category</span>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="categories.html" class="dg-card-interactive p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 h-100">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:var(--dg-primary-container);color:var(--dg-primary);">
+                <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+              </div>
+              <h3 class="dg-title-md mb-0">Category D</h3>
+              <span class="dg-body-sm text-secondary">Demo category</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Retail Products Section (Strictly Retail only) -->
+      <section class="d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="dg-headline-md mb-0">Retail Products</h2>
+            <span class="dg-badge dg-badge-primary">Retail</span>
+          </div>
+          <a href="retail-products.html" class="dg-label-lg text-decoration-none" style="color:var(--dg-primary);">View all Retail</a>
+        </div>
+        <div class="row g-4" id="homeRetailGrid"></div>
+      </section>
+
+      <!-- 6. Wholesale Products Section (Strictly Wholesale only) -->
+      <section class="d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="dg-headline-md mb-0">Wholesale Products</h2>
+            <span class="dg-badge dg-badge-accent">Wholesale</span>
+          </div>
+          <a href="wholesale-products.html" class="dg-label-lg text-decoration-none" style="color:var(--dg-primary);">View all Wholesale</a>
+        </div>
+        <div class="row g-4" id="homeWholesaleGrid"></div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer & Mobile Bottom Nav -->
+    <div id="dgShellFooter"></div>
+    <div id="dgShellBottomNav"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/storefront.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoLayout.mountShell({ mode: 'responsive', activeNav: 'home', basePath: '.' });
+      DaraGoStorefront.initHome();
+    })();
+  </script>
+</body>
+</html>

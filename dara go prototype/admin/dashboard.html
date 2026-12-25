@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaraGo | Admin Dashboard | UI Prototype</title>
+  <meta name="description" content="DaraGo E-Commerce UI Prototype featuring Customer, Seller and Admin interfaces.">
+  <meta name="author" content="DaraGo">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../darago-logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+  <div class="dg-portal-shell">
+    <div id="dgAdminHeader"></div>
+
+    <div class="dg-portal-body">
+      <aside class="dg-portal-sidebar d-none d-lg-flex" id="dgAdminSidebar" aria-label="Admin sidebar"></aside>
+
+      <main class="dg-portal-main d-flex flex-column gap-4">
+        <div>
+          <h1 class="dg-headline-md mb-1">Admin Dashboard</h1>
+          <p class="dg-body-md text-secondary mb-0">Platform summary derived dynamically from shared <code>localStorage</code> state. Seller private analytics are excluded.</p>
+        </div>
+
+        <section class="row g-3" aria-label="Admin summary metrics">
+          <div class="col-12 col-sm-6 col-xl-4">
+            <a href="sellers.html" class="dg-card-interactive p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Registered Users</span>
+              <span class="dg-display-lg tabular-nums" id="admUsersCount">0</span>
+              <span class="dg-body-sm text-secondary">Demo User accounts</span>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <a href="sellers.html" class="dg-card-interactive p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Approved Sellers</span>
+              <span class="dg-display-lg tabular-nums" id="admSellersCount">0</span>
+              <span class="dg-body-sm text-secondary">Active Demo Sellers</span>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <a href="products.html" class="dg-card-interactive p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Published Admin Products</span>
+              <span class="dg-display-lg tabular-nums" id="admProductsCount">0</span>
+              <span class="dg-body-sm text-secondary">Admin-owned catalog only</span>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="dg-card p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Active Promotions</span>
+              <span class="dg-display-lg tabular-nums" id="admPromosCount">0</span>
+              <span class="dg-body-sm text-secondary">Hero &amp; Coupons (Batch 8)</span>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <a href="sellers.html" class="dg-card-interactive p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Pending Seller Invitations</span>
+              <span class="dg-display-lg tabular-nums" id="admInvitesCount">0</span>
+              <span class="dg-body-sm text-secondary">Awaiting user acceptance</span>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="dg-card p-4 d-flex flex-column gap-1 h-100">
+              <span class="dg-label-md text-secondary">Pending Settlements</span>
+              <span class="dg-display-lg tabular-nums" id="admSettlementsCount">0</span>
+              <span class="dg-body-sm text-secondary">Admin Settlements (Batch 8)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dg-card-soft p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h2 class="dg-title-md mb-1">Quick Actions</h2>
+            <p class="dg-body-sm text-secondary mb-0">Invite existing Demo Users to become Demo Sellers or manage Admin-owned products.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="sellers.html" class="dg-btn dg-btn-primary dg-btn-sm">Manage Sellers</a>
+            <a href="products.html" class="dg-btn dg-btn-secondary dg-btn-sm">Admin Products</a>
+          </div>
+        </section>
+
+        <!-- Admin Product Performance Overview -->
+        <section class="d-flex flex-column gap-3 pt-2 border-top" aria-label="Admin product performance overview">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+              <h2 class="dg-headline-sm mb-1">Admin Product Performance Overview</h2>
+              <p class="dg-body-md text-secondary mb-0">Sales and revenue metrics derived strictly from your own Admin-published products. Database not connected.</p>
+            </div>
+            <div class="dg-range-group" role="group" aria-label="Admin analytics date range filter">
+              <button type="button" class="dg-range-btn" data-adm-range-days="7">Last 7 Days</button>
+              <button type="button" class="dg-range-btn active" data-adm-range-days="30">Last 30 Days</button>
+              <button type="button" class="dg-range-btn" data-adm-range-days="90">Last 90 Days</button>
+            </div>
+          </div>
+
+          <!-- Main Metrics -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+                <span class="dg-label-md text-secondary">Total Sales</span>
+                <span class="dg-display-lg tabular-nums" id="admTotalSales">0</span>
+                <span class="dg-body-sm text-secondary">Units sold (Admin-owned)</span>
+              </article>
+            </div>
+            <div class="col-12 col-sm-4">
+              <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+                <span class="dg-label-md text-secondary">Total Revenue</span>
+                <span class="dg-display-lg tabular-nums" id="admTotalRevenue">₹0.00</span>
+                <span class="dg-body-sm text-secondary">Admin-published products only</span>
+              </article>
+            </div>
+            <div class="col-12 col-sm-4">
+              <article class="dg-card p-4 d-flex flex-column gap-1 h-100">
+                <span class="dg-label-md text-secondary">Total Orders</span>
+                <span class="dg-display-lg tabular-nums" id="admTotalOrders">0</span>
+                <span class="dg-body-sm text-secondary">Orders with Admin products</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Retail vs Wholesale Analytics -->
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="dg-badge dg-badge-primary">Retail</span>
+                  <a href="products.html" class="dg-label-md text-decoration-none" style="color:var(--dg-primary);">Admin Products</a>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="dg-card-soft p-3">
+                      <span class="dg-body-sm text-secondary d-block">Retail Orders</span>
+                      <span class="dg-headline-md tabular-nums" id="admRetailOrders">0</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="dg-card-soft p-3">
+                      <span class="dg-body-sm text-secondary d-block">Retail Revenue</span>
+                      <span class="dg-headline-md tabular-nums" id="admRetailRevenue">₹0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="dg-badge dg-badge-accent">Wholesale</span>
+                  <a href="products.html" class="dg-label-md text-decoration-none" style="color:var(--dg-primary);">Admin Products</a>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="dg-card-soft p-3">
+                      <span class="dg-body-sm text-secondary d-block">Wholesale Orders</span>
+                      <span class="dg-headline-md tabular-nums" id="admWholesaleOrders">0</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="dg-card-soft p-3">
+                      <span class="dg-body-sm text-secondary d-block">Wholesale Revenue</span>
+                      <span class="dg-headline-md tabular-nums" id="admWholesaleRevenue">₹0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts & Best-Selling Admin Products -->
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <h3 class="dg-title-md mb-0">Retail vs Wholesale Revenue (Donut Chart)</h3>
+                <div id="admChartDonutBox"></div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <h3 class="dg-title-md mb-0">Retail vs Wholesale Comparison (Bar Chart)</h3>
+                <div id="admChartBarBox"></div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <h3 class="dg-title-md mb-0">Revenue Trend (Line Chart)</h3>
+                <div id="admChartLineBox"></div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="dg-card p-4 d-flex flex-column gap-3 h-100">
+                <h3 class="dg-title-md mb-0">Best-Selling Admin Products</h3>
+                <div id="admBestSellingList" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="dgAdminFooter"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      DaraGoAdmin.initAdminDashboard();
+    })();
+  </script>
+</body>
+</html>

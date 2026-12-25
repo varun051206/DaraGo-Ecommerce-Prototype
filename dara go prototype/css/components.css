@@ -1,0 +1,317 @@
+/* ==========================================================================
+   DaraGo Imperial — Reusable UI Components
+   ========================================================================== */
+
+/* Buttons */
+.dg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dg-space-sm);
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--dg-radius-md);
+  font-family: var(--dg-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard),
+              border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              color var(--dg-duration-fast) var(--dg-ease-standard);
+  white-space: nowrap;
+}
+
+.dg-btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.dg-btn-primary {
+  background-color: var(--dg-primary);
+  color: var(--dg-white);
+}
+
+.dg-btn-primary:hover,
+.dg-btn-primary:focus-visible {
+  background-color: var(--dg-dark-purple);
+  color: var(--dg-white);
+}
+
+.dg-btn-secondary {
+  background-color: var(--dg-primary-container);
+  color: var(--dg-on-primary-container);
+}
+
+.dg-btn-secondary:hover {
+  background-color: var(--dg-soft-purple);
+  color: var(--dg-deep-purple);
+}
+
+.dg-btn-outline {
+  background-color: var(--dg-surface);
+  color: var(--dg-primary);
+  border-color: var(--dg-outline);
+}
+
+.dg-btn-outline:hover {
+  background-color: var(--dg-primary-container);
+  border-color: var(--dg-soft-purple);
+  color: var(--dg-deep-purple);
+}
+
+.dg-btn-destructive {
+  background-color: var(--dg-error);
+  color: var(--dg-white);
+}
+
+.dg-btn-destructive:hover {
+  opacity: 0.92;
+  color: var(--dg-white);
+}
+
+.dg-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Badges & Status Labels */
+.dg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--dg-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.dg-badge-primary {
+  background-color: var(--dg-primary-container);
+  color: var(--dg-on-primary-container);
+}
+
+.dg-badge-accent {
+  background-color: var(--dg-accent-container);
+  color: var(--dg-on-accent-container);
+}
+
+.dg-badge-success {
+  background-color: var(--dg-success-container);
+  color: var(--dg-on-success-container);
+}
+
+.dg-badge-warning {
+  background-color: var(--dg-warning-container);
+  color: var(--dg-on-warning-container);
+}
+
+.dg-badge-error {
+  background-color: var(--dg-error-container);
+  color: var(--dg-on-error-container);
+}
+
+.dg-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--dg-radius-pill);
+  background-color: var(--dg-gold);
+  color: var(--dg-deep-purple);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards */
+.dg-card {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-lg);
+  box-shadow: var(--dg-shadow-sm);
+}
+
+.dg-card-soft {
+  background-color: var(--dg-surface-low);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-xl);
+}
+
+.dg-card-interactive {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-lg);
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard),
+              border-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-card-interactive:hover {
+  background-color: var(--dg-primary-container);
+  border-color: var(--dg-soft-purple);
+}
+
+.dg-img-placeholder {
+  background-color: var(--dg-surface-container);
+  border-bottom: 1px solid var(--dg-outline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--dg-space-md);
+  text-align: center;
+}
+
+.dg-aspect-4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.dg-aspect-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.dg-aspect-16x10 {
+  aspect-ratio: 16 / 10;
+}
+
+/* Form Controls */
+.dg-input,
+.form-control.dg-input,
+.form-select.dg-input {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--dg-radius-md);
+  border: 1px solid var(--dg-outline);
+  background-color: var(--dg-surface);
+  color: var(--dg-on-surface);
+  font-size: 14px;
+}
+
+.dg-input:focus,
+.form-control.dg-input:focus,
+.form-select.dg-input:focus {
+  border-color: var(--dg-primary);
+  box-shadow: 0 0 0 3px var(--dg-light-lavender);
+}
+
+.dg-searchbar {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-pill);
+  background-color: var(--dg-surface-low);
+  overflow: hidden;
+  transition: border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              box-shadow var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-searchbar:focus-within {
+  border-color: var(--dg-primary);
+  box-shadow: 0 0 0 3px var(--dg-light-lavender);
+}
+
+.dg-searchbar input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--dg-on-surface);
+  outline: none;
+}
+
+.dg-searchbar button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  background-color: var(--dg-primary);
+  color: var(--dg-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dg-searchbar button:hover {
+  background-color: var(--dg-dark-purple);
+}
+
+/* Alerts & Empty States */
+.dg-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dg-space-md);
+  padding: var(--dg-space-md);
+  border-radius: var(--dg-radius-md);
+  border: 1px solid var(--dg-outline);
+}
+
+.dg-alert-info {
+  background-color: var(--dg-primary-container);
+  border-color: var(--dg-soft-purple);
+  color: var(--dg-on-primary-container);
+}
+
+.dg-alert-warning {
+  background-color: var(--dg-warning-container);
+  border-color: var(--dg-gold);
+  color: var(--dg-on-warning-container);
+}
+
+.dg-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--dg-space-xl);
+  border-radius: var(--dg-radius-xl);
+  border: 1px dashed var(--dg-outline);
+  background-color: var(--dg-surface-low);
+  gap: var(--dg-space-md);
+}
+
+/* Tables */
+.dg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dg-table th {
+  background-color: var(--dg-surface-container);
+  color: var(--dg-deep-purple);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dg-outline);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dg-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dg-outline);
+  vertical-align: middle;
+}
+
+/* Modal & Toast */
+.dg-modal-content {
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-xl);
+  box-shadow: var(--dg-shadow-lg);
+}
+
+.dg-toast-container {
+  z-index: 1080;
+}

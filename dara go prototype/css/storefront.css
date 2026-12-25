@@ -1,0 +1,257 @@
+/* ==========================================================================
+   DaraGo Imperial — Customer Storefront & Catalog Styles
+   ========================================================================== */
+
+/* Hero Carousel */
+.dg-hero-carousel {
+  background-color: var(--dg-deep-purple);
+  color: var(--dg-white);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-xl);
+  overflow: hidden;
+}
+
+.dg-hero-media-box {
+  background-color: var(--dg-dark-purple);
+  border: 1px solid var(--dg-soft-purple);
+  border-radius: var(--dg-radius-lg);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--dg-space-md);
+  text-align: center;
+}
+
+.dg-promo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--dg-radius-sm);
+  background-color: var(--dg-dark-purple);
+  border: 1px solid var(--dg-soft-purple);
+}
+
+.dg-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--dg-radius-pill);
+  border: 0;
+  padding: 0;
+  background-color: var(--dg-soft-purple);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: width var(--dg-duration-fast) var(--dg-ease-standard),
+              opacity var(--dg-duration-fast) var(--dg-ease-standard),
+              background-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-carousel-dot.active {
+  width: 24px;
+  background-color: var(--dg-gold);
+  opacity: 1;
+}
+
+.dg-carousel-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--dg-radius-pill);
+  background-color: var(--dg-dark-purple);
+  color: var(--dg-white);
+  border: 1px solid var(--dg-soft-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-carousel-nav-btn:hover {
+  background-color: var(--dg-primary);
+}
+
+/* Category Filter Pills */
+.dg-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: var(--dg-radius-pill);
+  border: 1px solid var(--dg-outline);
+  background-color: var(--dg-surface);
+  color: var(--dg-on-surface);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dg-duration-fast) var(--dg-ease-standard),
+              border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-filter-pill:hover {
+  background-color: var(--dg-primary-container);
+  border-color: var(--dg-soft-purple);
+}
+
+.dg-filter-pill.active {
+  background-color: var(--dg-primary);
+  border-color: var(--dg-primary);
+  color: var(--dg-white);
+}
+
+/* Category Selection Mode Cards */
+.dg-mode-card {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-lg);
+  padding: var(--dg-space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--dg-space-lg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              background-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-mode-card:hover {
+  border-color: var(--dg-primary);
+  background-color: var(--dg-surface-low);
+}
+
+/* Product Details Quantity Control */
+.dg-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--dg-outline);
+  border-radius: var(--dg-radius-md);
+  background-color: var(--dg-surface);
+  overflow: hidden;
+}
+
+.dg-qty-stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--dg-on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dg-qty-stepper button:hover {
+  background-color: var(--dg-primary-container);
+}
+
+.dg-qty-stepper span {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dg-deep-purple);
+}
+
+/* Related Products Section */
+.dg-related-grid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dg-related-item {
+  flex: 0 0 230px;
+  scroll-snap-align: start;
+}
+
+.dg-related-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--dg-surface-low);
+}
+
+.dg-related-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .dg-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .dg-related-item {
+    flex: initial;
+  }
+}
+
+@media (min-width: 992px) {
+  .dg-related-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Floating Wishlist Heart Button on Product Cards */
+.dg-product-media-wrap {
+  position: relative;
+}
+
+.dg-wishlist-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--dg-outline);
+  background-color: var(--dg-white);
+  color: var(--dg-deep-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(46, 16, 101, 0.12);
+  transition: transform var(--dg-duration-fast) var(--dg-ease-standard),
+              border-color var(--dg-duration-fast) var(--dg-ease-standard),
+              color var(--dg-duration-fast) var(--dg-ease-standard),
+              background-color var(--dg-duration-fast) var(--dg-ease-standard);
+}
+
+.dg-wishlist-heart-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--dg-primary);
+  color: var(--dg-primary);
+}
+
+.dg-wishlist-heart-btn:active {
+  transform: scale(0.94);
+}
+
+.dg-wishlist-heart-btn .material-symbols-outlined {
+  font-size: 19px;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+}
+
+.dg-wishlist-heart-btn.is-wishlisted {
+  color: var(--dg-primary);
+  border-color: var(--dg-soft-purple);
+  background-color: var(--dg-primary-container);
+}
+
+.dg-wishlist-heart-btn.is-wishlisted .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+}
